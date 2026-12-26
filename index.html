@@ -1,0 +1,288 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="author" content="TaiOne">
+  <meta name="theme-color" content="#f5f3ec">
+  <meta name="description" content="IN New vs Old Tax Regime (FY 2025–26) — side-by-side India income tax comparison with ₹75k standard deduction, ₹12L Section 87A rebate, and Old Regime 80C/80D/HRA/24(b) deductions.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="IN New vs Old Tax Regime">
+  <meta property="og:description" content="Compare India FY 2025–26 New vs Old Income Tax Regimes side-by-side offline with ₹75k standard deduction and ₹12L Section 87A rebate.">
+  <title>IN New vs Old Tax Regime</title>
+  <!-- web:head -->
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./icons/app-192.png">
+  <link rel="apple-touch-icon" href="./icons/app-180.png">
+  <link rel="stylesheet" href="./style.css">
+  <script defer src="./version.js"></script>
+  <script defer src="./locales.js"></script>
+  <script defer src="./calc.js"></script>
+  <script defer src="./app.js"></script>
+  <script defer src="./site.js"></script>
+  <script defer src="./download.js"></script>
+  <script defer src="./versions.js"></script>
+  <!-- /web:head -->
+</head>
+<body>
+  <main>
+    <header class="topbar">
+      <div class="brand">
+        <div class="title-row">
+          <strong id="appTitle">IN New vs Old Tax Regime</strong>
+          <span class="region-badge" data-text="regionBadge">IN · FY 2025–26</span>
+        </div>
+        <span class="ver-wrap" dir="ltr">
+          <small id="version"></small>
+          <small class="beta-tag">· Beta</small>
+          <small class="byline">by TaiOne</small>
+        </span>
+      </div>
+      <div class="top-actions">
+        <select id="language" aria-label="Language"></select>
+        <button id="help" type="button" aria-label="Help" aria-haspopup="dialog">?</button>
+      </div>
+    </header>
+
+    <section class="card hero-card" aria-live="polite">
+      <div class="hero-head">
+        <span class="label" data-text="verdictLabel">Best regime for your inputs</span>
+        <span id="verdictPill" class="status-pill" data-winner="new">New Regime Wins</span>
+      </div>
+
+      <div class="hero-metric">
+        <output id="savingsMain" dir="ltr">Saves ₹0 / yr</output>
+        <span id="savingsSub" class="sub-metric" dir="ltr"></span>
+      </div>
+
+      <div class="regime-grid">
+        <article id="newCard" class="regime-box" data-active="true">
+          <div class="regime-head">
+            <div>
+              <h2 data-text="newHeading">New Regime</h2>
+              <small data-text="newTag">Sec 115BAC · Default</small>
+            </div>
+            <span id="newBadge" class="win-badge" data-text="recommendedBadge">Better</span>
+          </div>
+          <div class="regime-tax num" id="newTaxVal" dir="ltr">₹0</div>
+          <div class="regime-sublabel" data-text="totalTaxLabel">Total tax (incl. 4% cess)</div>
+          <dl class="regime-meta">
+            <div><dt data-text="taxableLabel">Taxable income</dt><dd id="newTaxableVal" class="num" dir="ltr">₹0</dd></div>
+            <div><dt data-text="deductionsLabel">Total deductions</dt><dd id="newDedVal" class="num" dir="ltr">₹0</dd></div>
+            <div><dt data-text="effectiveLabel">Effective rate</dt><dd id="newEffVal" class="num" dir="ltr">0.0%</dd></div>
+            <div><dt data-text="monthlyNetLabel">Monthly in-hand</dt><dd id="newNetMoVal" class="num" dir="ltr">₹0</dd></div>
+          </dl>
+          <p id="newRebateNote" class="rebate-note num" hidden></p>
+        </article>
+
+        <article id="oldCard" class="regime-box" data-active="false">
+          <div class="regime-head">
+            <div>
+              <h2 data-text="oldHeading">Old Regime</h2>
+              <small data-text="oldTag">With Deductions</small>
+            </div>
+            <span id="oldBadge" class="win-badge" data-text="recommendedBadge" hidden>Better</span>
+          </div>
+          <div class="regime-tax num" id="oldTaxVal" dir="ltr">₹0</div>
+          <div class="regime-sublabel" data-text="totalTaxLabel">Total tax (incl. 4% cess)</div>
+          <dl class="regime-meta">
+            <div><dt data-text="taxableLabel">Taxable income</dt><dd id="oldTaxableVal" class="num" dir="ltr">₹0</dd></div>
+            <div><dt data-text="deductionsLabel">Total deductions</dt><dd id="oldDedVal" class="num" dir="ltr">₹0</dd></div>
+            <div><dt data-text="effectiveLabel">Effective rate</dt><dd id="oldEffVal" class="num" dir="ltr">0.0%</dd></div>
+            <div><dt data-text="monthlyNetLabel">Monthly in-hand</dt><dd id="oldNetMoVal" class="num" dir="ltr">₹0</dd></div>
+          </dl>
+          <p id="oldRebateNote" class="rebate-note num" hidden></p>
+        </article>
+      </div>
+
+      <p id="breakevenNote" class="breakeven-box"></p>
+
+      <div class="action-row">
+        <button id="share" type="button" class="btn-primary">
+          <svg class="btn-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
+          <span data-text="share">Share comparison</span>
+        </button>
+        <button id="resetBtn" type="button" class="btn-ghost" data-text="reset">Reset</button>
+      </div>
+    </section>
+
+    <section class="card controls-card">
+      <div class="field">
+        <div class="field-top">
+          <label for="gross" class="label" data-text="grossLabel">Annual gross income (INR)</label>
+          <span id="grossLakh" class="muted num" dir="ltr">₹15.00 L</span>
+        </div>
+        <div class="preset-row" role="group" aria-label="Income presets">
+          <button type="button" class="pill-sm" data-gross="1000000">₹10L</button>
+          <button type="button" class="pill-sm" data-gross="1275000">₹12.75L</button>
+          <button type="button" class="pill-sm" data-gross="1500000">₹15L</button>
+          <button type="button" class="pill-sm" data-gross="2000000">₹20L</button>
+          <button type="button" class="pill-sm" data-gross="3000000">₹30L</button>
+          <button type="button" class="pill-sm" data-gross="5000000">₹50L</button>
+        </div>
+        <div class="stepper">
+          <button id="grossDown" type="button" aria-label="-50,000">−50k</button>
+          <input id="gross" type="number" inputmode="numeric" min="0" max="100000000" step="10000" value="1500000">
+          <button id="grossUp" type="button" aria-label="+50,000">+50k</button>
+        </div>
+        <input id="grossRange" type="range" min="300000" max="6000000" step="25000" value="1500000" aria-label="Annual gross income slider">
+      </div>
+
+      <div class="profile-grid">
+        <div class="field">
+          <span class="label" data-text="salariedLabel">Taxpayer profile</span>
+          <div class="seg-row" role="group">
+            <button type="button" class="mode-btn" data-salaried="true" data-text="profileSalaried">Salaried (₹75k / ₹50k std ded)</button>
+            <button type="button" class="mode-btn" data-salaried="false" data-text="profileOther">Self-employed / Business (₹0)</button>
+          </div>
+        </div>
+
+        <div class="field">
+          <span class="label" data-text="ageLabel">Age bracket (Old Regime)</span>
+          <div class="age-row" role="group">
+            <button type="button" class="mode-btn" data-age="under60" data-text="ageUnder60">&lt; 60 yrs (₹2.5L)</button>
+            <button type="button" class="mode-btn" data-age="60to79" data-text="age60to79">60–79 yrs (₹3L)</button>
+            <button type="button" class="mode-btn" data-age="80plus" data-text="age80plus">80+ yrs (₹5L)</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="ded-section">
+        <span class="label" data-text="dedHeading">Old Regime Deductions</span>
+        <div class="num-grid">
+          <div class="field">
+            <label for="ded80C" class="sublabel" data-text="ded80CLabel">Sec 80C (PPF, ELSS, EPF · max ₹1.5L)</label>
+            <div class="stepper">
+              <button id="ded80CDown" type="button" aria-label="-25,000">−25k</button>
+              <input id="ded80C" type="number" inputmode="numeric" min="0" max="150000" step="5000" value="150000">
+              <button id="ded80CUp" type="button" aria-label="+25,000">+25k</button>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="ded80D" class="sublabel" data-text="ded80DLabel">Sec 80D (Health ins. · max ₹1L)</label>
+            <div class="stepper">
+              <button id="ded80DDown" type="button" aria-label="-5,000">−5k</button>
+              <input id="ded80D" type="number" inputmode="numeric" min="0" max="100000" step="5000" value="25000">
+              <button id="ded80DUp" type="button" aria-label="+5,000">+5k</button>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="dedHRA" class="sublabel" data-text="dedHRALabel">HRA exemption (u/s 10(13A))</label>
+            <div class="stepper">
+              <button id="dedHRADown" type="button" aria-label="-20,000">−20k</button>
+              <input id="dedHRA" type="number" inputmode="numeric" min="0" max="10000000" step="5000" value="120000">
+              <button id="dedHRAUp" type="button" aria-label="+20,000">+20k</button>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="ded24b" class="sublabel" data-text="ded24bLabel">Home loan interest (24(b) · max ₹2L)</label>
+            <div class="stepper">
+              <button id="ded24bDown" type="button" aria-label="-25,000">−25k</button>
+              <input id="ded24b" type="number" inputmode="numeric" min="0" max="200000" step="10000" value="0">
+              <button id="ded24bUp" type="button" aria-label="+25,000">+25k</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card chart-card">
+      <div class="chart-head">
+        <h2 class="chart-title" data-text="chartTitle">Tax Curve: New vs Old (FY 2025–26)</h2>
+        <div class="legend" dir="ltr">
+          <span class="leg-item"><i class="swatch swatch-new"></i><span data-text="legendNew">New Regime</span></span>
+          <span class="leg-item"><i class="swatch swatch-old"></i><span data-text="legendOld">Old Regime</span></span>
+          <span class="leg-item"><i class="swatch swatch-cur"></i><span data-text="legendCurrent">Your gross</span></span>
+        </div>
+      </div>
+
+      <div class="svg-wrap">
+        <svg id="taxSvg" viewBox="0 0 640 228" role="img" aria-label="New vs Old Regime tax comparison curve"></svg>
+      </div>
+
+      <h3 class="table-title" data-text="tableTitle">Side-by-Side Tax Breakdown</h3>
+      <div class="table-wrap">
+        <table class="tax-table">
+          <thead>
+            <tr>
+              <th data-text="rowMetric">Item</th>
+              <th data-text="newHeading">New Regime</th>
+              <th data-text="oldHeading">Old Regime</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td data-text="rowGross">Gross income</td><td id="tblNewGross" class="num" dir="ltr">₹0</td><td id="tblOldGross" class="num" dir="ltr">₹0</td></tr>
+            <tr><td data-text="rowStdDed">Standard deduction</td><td id="tblNewStd" class="num" dir="ltr">₹0</td><td id="tblOldStd" class="num" dir="ltr">₹0</td></tr>
+            <tr><td data-text="rowExtraDed">80C + 80D + HRA + 24(b)</td><td id="tblNewExtra" class="num" dir="ltr">₹0</td><td id="tblOldExtra" class="num" dir="ltr">₹0</td></tr>
+            <tr><td data-text="rowTaxable">Taxable income</td><td id="tblNewTaxable" class="num" dir="ltr">₹0</td><td id="tblOldTaxable" class="num" dir="ltr">₹0</td></tr>
+            <tr><td data-text="rowSlabTax">Slab tax</td><td id="tblNewSlab" class="num" dir="ltr">₹0</td><td id="tblOldSlab" class="num" dir="ltr">₹0</td></tr>
+            <tr><td data-text="rowRebate">Sec 87A rebate &amp; relief</td><td id="tblNewRebate" class="num" dir="ltr">₹0</td><td id="tblOldRebate" class="num" dir="ltr">₹0</td></tr>
+            <tr><td data-text="rowSurcharge">Surcharge</td><td id="tblNewSurcharge" class="num" dir="ltr">₹0</td><td id="tblOldSurcharge" class="num" dir="ltr">₹0</td></tr>
+            <tr><td data-text="rowCess">4% Health &amp; Ed. cess</td><td id="tblNewCess" class="num" dir="ltr">₹0</td><td id="tblOldCess" class="num" dir="ltr">₹0</td></tr>
+            <tr class="total-row"><td data-text="rowTotalTax">Total tax payable</td><td id="tblNewTotal" class="num" dir="ltr">₹0</td><td id="tblOldTotal" class="num" dir="ltr">₹0</td></tr>
+            <tr><td data-text="rowNetIncome">Annual take-home</td><td id="tblNewNet" class="num" dir="ltr">₹0</td><td id="tblOldNet" class="num" dir="ltr">₹0</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p id="disclaimerShort" class="disclaimer" data-text="disclaimerShort"></p>
+    </section>
+  </main>
+
+  <dialog aria-labelledby="guide">
+    <form method="dialog">
+      <h2 id="guide" data-text="help">Help &amp; Tax Rules</h2>
+      <button id="close" aria-label="Close">×</button>
+    </form>
+
+    <section class="help-section">
+      <h3 data-text="rulesHeading">FY 2025–26 Official Constants (India)</h3>
+      <p data-text="rulesSummary"></p>
+    </section>
+
+    <section class="help-section">
+      <h3 data-text="regionHeading">Applicable Region &amp; Disclaimer</h3>
+      <p data-text="regionNotice"></p>
+    </section>
+
+    <!-- web:install -->
+    <button id="update" type="button" data-text="checkUpdate" hidden>Check for updates and install</button>
+    <p data-text="browserUpdates"></p>
+    <span id="updateStatus" role="status"></span>
+    <a id="offline" href="./offline.html" download="in-tax-regime.html">
+      <span data-text="download">Download offline HTML</span> <small dir="ltr">Ctrl+S · ⌘S</small>
+    </a>
+    <p data-text="downloadHelp"></p>
+    <details id="versions">
+      <summary data-text="pastTitle">Version history</summary>
+      <div class="current-version"><span data-text="pastCurrent">Current version</span> <bdi id="activeVersion" dir="ltr"></bdi></div>
+      <p data-text="pastHint"></p>
+      <p id="versionNotice" role="status" hidden></p>
+      <ul id="pastVersions"></ul>
+      <button id="allVersions" type="button" data-text="pastAll" hidden>Show all versions</button>
+    </details>
+    <h3>iPhone / iPad</h3>
+    <p data-text="installApple"></p>
+    <h3>Android</h3>
+    <p data-text="installAndroid"></p>
+    <!-- /web:install -->
+
+    <footer>
+      <p data-text="author"></p>
+      <div class="footer-links">
+        <a id="moreApps" href="https://peterkuo.github.io/webApps/" target="_blank" rel="noopener noreferrer" data-text="moreApps">More apps by TaiOne ↗</a>
+        <a id="feedback" href="https://peterkuo.github.io/webApps/feedback/?app=in-tax-regime&amp;lang=en" target="_blank" rel="noopener noreferrer" data-text="feedback">Report issue / suggestion / wish</a>
+        <a href="./LICENSE" dir="ltr">© 2026 TaiOne · MIT License</a>
+      </div>
+    </footer>
+  </dialog>
+
+  <div id="toast" popover="manual" role="status" aria-live="polite">
+    <span id="toastText"></span>
+    <button id="undoBtn" type="button" hidden data-text="undo">Undo</button>
+  </div>
+</body>
+</html>
