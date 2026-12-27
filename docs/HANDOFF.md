@@ -47,3 +47,11 @@ node C:\projects\webApp\webapp-kit\tools\stability-smoke.mjs in-tax-regime
 - 本試算聚焦居住者個人一般薪資／事業所得，未納入資本利得（STCG/LTCG）、加密資產（VDA 30%）、雇主提撥 NPS 80CCD(2) 與各邦 Professional Tax。
 - **下一步**：由常駐窗口「**GH 發布員**」接手建立 `peterkuo/in-tax-regime`、推送 `main`、啟用 GitHub Pages、線上煙霧檢查並投遞 `directory-queue`（標記 `data-region="IN"`、`Beta`）。
 - 日後轉正（移除 `Beta`）前須補足 5 角色黑盒假人驗貨（Persona QA）。
+
+## GitHub 發布紀錄（GH 發布員）
+- **發布時間**：2026-12-27T02:50:17.099Z
+- **GitHub 儲存庫**：https://github.com/peterkuo/in-tax-regime（Public，分支 `main`）
+- **Pages 來源**：`main` 根目錄（`/`）
+- **正式網址**：https://peterkuo.github.io/in-tax-regime/
+- **發布版號**：v001
+- **公關佇列**：已透過 `publish-app.mjs in-tax-regime --sync --queue` 投遞至 `webApps` 待合批收錄。
