@@ -20,7 +20,7 @@ const DEFAULT_STATE = Object.freeze({
   ded24b: 0
 });
 
-const { normalizeConfig, compareRegimes } = TaxCalc;
+const { LAW_META, normalizeConfig, compareRegimes, checkReviewDue } = TaxCalc;
 
 let state = loadState();
 let lastUndoSnapshot = null;
@@ -116,6 +116,14 @@ function translate() {
     const ver = typeof RELEASE === 'string' ? RELEASE : '';
     const params = new URLSearchParams({ app: 'in-tax-regime', v: ver, lang: code });
     fb.setAttribute('href', 'https://peterkuo.github.io/webApps/feedback/?' + params.toString());
+  }
+  const reviewBanner = el('lawReviewBanner');
+  if (reviewBanner) {
+    const notice = checkReviewDue();
+    reviewBanner.hidden = !notice.due;
+    if (notice.due) {
+      reviewBanner.textContent = t.reviewDueNotice.replace('{date}', LAW_META.reviewDue);
+    }
   }
   render();
 }
@@ -339,7 +347,7 @@ function render() {
   // Sync inputs
   el('grossLakh').textContent = formatLakh(state.grossIncome);
   if (document.activeElement !== el('gross')) el('gross').value = String(state.grossIncome);
-  el('grossRange').value = String(Math.min(6000000, Math.max(300000, state.grossIncome)));
+  syncAmountRange(el('grossRange'), state.grossIncome, 300000, 6000000, 25000);
   if (document.activeElement !== el('ded80C')) el('ded80C').value = String(state.ded80C);
   if (document.activeElement !== el('ded80D')) el('ded80D').value = String(state.ded80D);
   if (document.activeElement !== el('dedHRA')) el('dedHRA').value = String(state.dedHRA);
@@ -418,8 +426,8 @@ el('share').onclick = async () => {
     }
   }
   try {
-    if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
-      await navigator.clipboard.writeText(text);
+    if ((navigator.clipboard?.writeText || typeof document.execCommand === 'function')) {
+      await copyWithSelection(text);
       showToast(t.copied);
     } else {
       showToast(t.copyFallback);
@@ -470,3 +478,40 @@ window.addEventListener('unhandledrejection', () => {
 });
 
 translate();
+
+// Anchor the original step at the accepted amount. Keep the window while
+// dragging so the opposite arrow can return to the starting amount.
+function syncAmountRange(range, value, low, high, step) {
+  const ticks = n => Math.floor(n / step + 1e-8);
+  const offset = (value - Number(range.min)) / step;
+  if (Number(range.step) !== step || value < Number(range.min) ||
+      value > Number(range.max) || Math.abs(offset - Math.round(offset)) > 1e-8) {
+    range.step = String(step);
+    range.min = String(+(value - Math.max(0, ticks(value - low)) * step).toFixed(8));
+    range.max = String(+(value + Math.max(0, ticks(high - value)) * step).toFixed(8));
+  }
+  range.value = String(value);
+}
+
+async function copyWithSelection(text) {
+  try {
+    if (navigator.clipboard?.writeText) {
+      await navigator.clipboard.writeText(text);
+      return;
+    }
+  } catch { /* Try the selected text below. */ }
+  const field = document.createElement('textarea');
+  const focus = document.activeElement;
+  field.value = text;
+  field.readOnly = true;
+  field.style.cssText = 'position:fixed;top:0;left:0;opacity:0;pointer-events:none';
+  try {
+    (document.querySelector('dialog:modal') || document.body).append(field);
+    field.focus({ preventScroll: true });
+    field.select();
+    if (!document.execCommand('copy')) throw new Error('Copy unavailable');
+  } finally {
+    field.remove();
+    focus?.focus({ preventScroll: true });
+  }
+}

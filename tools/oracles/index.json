@@ -1,0 +1,566 @@
+{
+  "schemaVersion": "1.0.0",
+  "appId": "in-tax-regime",
+  "cases": [
+    {
+      "id": "IN-IT-SPOT1-12L-NEW-WINS",
+      "kind": "normal",
+      "origin": "official-example",
+      "ruleVersion": "in-fy2025-26-27",
+      "sourceRefs": [
+        "S1",
+        "S2",
+        "docs/LAW-SPEC.md#spot-1"
+      ],
+      "input": {
+        "grossIncome": "1200000",
+        "salaried": true,
+        "ageGroup": "under60",
+        "ded80C": "150000",
+        "ded80D": "0",
+        "dedHRA": "50000",
+        "ded24b": "0"
+      },
+      "expected": {
+        "newTaxable": "1125000",
+        "newSlabTax": "52500",
+        "newRebate87A": "52500",
+        "newTotalTax": "0",
+        "oldTaxable": "950000",
+        "oldSlabTax": "102500",
+        "oldCess": "4100",
+        "oldTotalTax": "106600"
+      },
+      "derivation": [
+        "New: Tn = 1,200,000 - 75,000 = 1,125,000 <= 1,200,000 -> slab 20,000 + 325,000*0.10 = 52,500 -> 87A rebate 52,500 -> total 0",
+        "Old: To = 1,200,000 - 50,000 - 200,000 = 950,000 -> slab 12,500 + 450,000*0.20 = 102,500 -> +4% cess 4,100 = 106,600"
+      ]
+    },
+    {
+      "id": "IN-IT-SPOT2-15L-NEW-WINS",
+      "kind": "normal",
+      "origin": "official-example",
+      "ruleVersion": "in-fy2025-26-27",
+      "sourceRefs": [
+        "S1",
+        "S2",
+        "docs/LAW-SPEC.md#spot-2"
+      ],
+      "input": {
+        "grossIncome": "1500000",
+        "salaried": true,
+        "ageGroup": "under60",
+        "ded80C": "150000",
+        "ded80D": "0",
+        "dedHRA": "0",
+        "ded24b": "0"
+      },
+      "expected": {
+        "newTaxable": "1425000",
+        "newSlabTax": "93750",
+        "newCess": "3750",
+        "newTotalTax": "97500",
+        "oldTaxable": "1300000",
+        "oldSlabTax": "202500",
+        "oldCess": "8100",
+        "oldTotalTax": "210600"
+      },
+      "derivation": [
+        "New: Tn = 1,425,000 -> 60,000 + 225,000*0.15 = 93,750 -> +4% cess 3,750 = 97,500",
+        "Old: To = 1,300,000 -> 112,500 + 300,000*0.30 = 202,500 -> +4% cess 8,100 = 210,600"
+      ]
+    },
+    {
+      "id": "IN-IT-SPOT3-20L-NEW-WINS",
+      "kind": "normal",
+      "origin": "official-example",
+      "ruleVersion": "in-fy2025-26-27",
+      "sourceRefs": [
+        "S1",
+        "docs/LAW-SPEC.md#spot-3"
+      ],
+      "input": {
+        "grossIncome": "2000000",
+        "salaried": true,
+        "ageGroup": "under60",
+        "ded80C": "150000",
+        "ded80D": "50000",
+        "dedHRA": "100000",
+        "ded24b": "200000"
+      },
+      "expected": {
+        "newTaxable": "1925000",
+        "newSlabTax": "185000",
+        "newCess": "7400",
+        "newTotalTax": "192400",
+        "oldTaxable": "1450000",
+        "oldSlabTax": "247500",
+        "oldCess": "9900",
+        "oldTotalTax": "257400"
+      },
+      "derivation": [
+        "New: Tn = 1,925,000 -> 120,000 + 325,000*0.20 = 185,000 -> +4% cess 7,400 = 192,400",
+        "Old: To = 2,000,000 - 50,000 - 500,000 = 1,450,000 -> 112,500 + 450,000*0.30 = 247,500 -> +4% cess 9,900 = 257,400"
+      ]
+    },
+    {
+      "id": "IN-IT-SPOT4-20L-OLD-WINS",
+      "kind": "normal",
+      "origin": "official-example",
+      "ruleVersion": "in-fy2025-26-27",
+      "sourceRefs": [
+        "S1",
+        "docs/LAW-SPEC.md#spot-4"
+      ],
+      "input": {
+        "grossIncome": "2000000",
+        "salaried": true,
+        "ageGroup": "under60",
+        "ded80C": "150000",
+        "ded80D": "50000",
+        "dedHRA": "400000",
+        "ded24b": "200000"
+      },
+      "expected": {
+        "newTotalTax": "192400",
+        "oldTaxable": "1150000",
+        "oldSlabTax": "157500",
+        "oldCess": "6300",
+        "oldTotalTax": "163800"
+      },
+      "derivation": [
+        "New: Tn = 1,925,000 -> 192,400",
+        "Old: To = 2,000,000 - 50,000 - 800,000 = 1,150,000 -> 112,500 + 150,000*0.30 = 157,500 -> +4% cess 6,300 = 163,800 (Old wins by 28,600)"
+      ]
+    },
+    {
+      "id": "IN-IT-SPOT5-550K-BOTH-ZERO",
+      "kind": "boundary",
+      "origin": "official-example",
+      "ruleVersion": "in-fy2025-26-27",
+      "sourceRefs": [
+        "S1",
+        "docs/LAW-SPEC.md#spot-5"
+      ],
+      "input": {
+        "grossIncome": "550000",
+        "salaried": true,
+        "ageGroup": "under60",
+        "ded80C": "0",
+        "ded80D": "0",
+        "dedHRA": "0",
+        "ded24b": "0"
+      },
+      "expected": {
+        "newTotalTax": "0",
+        "oldTaxable": "500000",
+        "oldSlabTax": "12500",
+        "oldRebate87A": "12500",
+        "oldTotalTax": "0"
+      },
+      "derivation": [
+        "New: Tn = 475,000 <= 1,200,000 -> 87A rebate -> 0",
+        "Old: To = 500,000 exact <= 500,000 -> slab 12,500 -> 87A rebate 12,500 -> 0"
+      ]
+    },
+    {
+      "id": "IN-IT-NEW-1275K-87A-EXACT-ZERO",
+      "kind": "boundary",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "in-fy2025-26-27",
+      "sourceRefs": [
+        "S2"
+      ],
+      "input": {
+        "grossIncome": "1275000",
+        "salaried": true,
+        "ageGroup": "under60",
+        "ded80C": "150000",
+        "ded80D": "25000",
+        "dedHRA": "0",
+        "ded24b": "0"
+      },
+      "expected": {
+        "newStdDed": "75000",
+        "newTaxable": "1200000",
+        "newSlabTax": "60000",
+        "newRebate87A": "60000",
+        "newMarginalRelief": "0",
+        "newTotalTax": "0"
+      },
+      "derivation": [
+        "Salaried 12,75,000 - 75,000 = 12,00,000 exact -> slab 20,000 + 40,000 = 60,000 -> full 87A rebate 60,000 -> 0"
+      ]
+    },
+    {
+      "id": "IN-IT-NEW-1285K-MARGINAL-RELIEF",
+      "kind": "boundary",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "in-fy2025-26-27",
+      "sourceRefs": [
+        "S2"
+      ],
+      "input": {
+        "grossIncome": "1285000",
+        "salaried": true,
+        "ageGroup": "under60",
+        "ded80C": "0",
+        "ded80D": "0",
+        "dedHRA": "0",
+        "ded24b": "0"
+      },
+      "expected": {
+        "newTaxable": "1210000",
+        "newSlabTax": "61500",
+        "newRebate87A": "0",
+        "newMarginalRelief": "51500",
+        "newTaxAfterRebate": "10000",
+        "newCess": "400",
+        "newTotalTax": "10400"
+      },
+      "derivation": [
+        "Tn = 12,10,000; excess = 10,000",
+        "slab = 60,000 + 10,000*0.15 = 61,500",
+        "marginal relief = 61,500 - 10,000 = 51,500 -> taxAfterRebate = 10,000 -> +4% cess 400 = 10,400"
+      ]
+    },
+    {
+      "id": "IN-IT-NEW-5075005-SURCHARGE-MR-CONSERVATION",
+      "kind": "boundary",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "in-fy2025-26-27",
+      "sourceRefs": [
+        "S1",
+        "S2"
+      ],
+      "input": {
+        "grossIncome": "5075005",
+        "salaried": true,
+        "ageGroup": "under60",
+        "ded80C": "0",
+        "ded80D": "0",
+        "dedHRA": "0",
+        "ded24b": "0"
+      },
+      "expected": {
+        "newTaxable": "5000005",
+        "newSlabTax": "1080002",
+        "newSurcharge": "3",
+        "newCess": "43200",
+        "newTotalTax": "1123205"
+      },
+      "derivation": [
+        "Tn = 50,00,005; raw slab = 10,80,000 + 5*0.30 = 10,80,001.50 -> HALF_UP 10,80,002",
+        "Surcharge marginal relief cap at 50L: taxAfterRebate + surcharge <= 10,80,000 + 5 = 10,80,005",
+        "surcharge = 10,80,005 - 10,80,002 = 3 (fixes legacy independent float rounding overflow of 10,80,006)",
+        "cess = round_half_up(10,80,005 * 4 / 100) = round_half_up(43200.20) = 43,200; total = 11,23,205"
+      ]
+    },
+    {
+      "id": "IN-IT-OLD-80PLUS-5L-ZERO",
+      "kind": "boundary",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "in-fy2025-26-27",
+      "sourceRefs": [
+        "S1"
+      ],
+      "input": {
+        "grossIncome": "500000",
+        "salaried": false,
+        "ageGroup": "80plus",
+        "ded80C": "0",
+        "ded80D": "0",
+        "dedHRA": "0",
+        "ded24b": "0"
+      },
+      "expected": {
+        "oldStdDed": "0",
+        "oldTaxable": "500000",
+        "oldSlabTax": "0",
+        "oldRebate87A": "0",
+        "oldTotalTax": "0"
+      },
+      "derivation": [
+        "Super senior (80+): basic exemption limit is ₹5,00,000 -> slab tax = 0, total = 0"
+      ]
+    },
+    {
+      "id": "IN-IT-OLD-550L-37PCT-SURCHARGE",
+      "kind": "boundary",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "in-fy2025-26-27",
+      "sourceRefs": [
+        "S1",
+        "S2"
+      ],
+      "input": {
+        "grossIncome": "55000000",
+        "salaried": false,
+        "ageGroup": "under60",
+        "ded80C": "0",
+        "ded80D": "0",
+        "dedHRA": "0",
+        "ded24b": "0"
+      },
+      "expected": {
+        "newSlabTax": "16080000",
+        "newSurcharge": "4020000",
+        "newCess": "804000",
+        "newTotalTax": "20904000",
+        "oldSlabTax": "16312500",
+        "oldSurcharge": "6035625",
+        "oldCess": "893925",
+        "oldTotalTax": "23242050"
+      },
+      "derivation": [
+        "New (>2Cr capped 25%): slab 10,80,000 + 5,00,00,000*0.30 = 16,080,000; sur 25% = 4,020,000; cess 4% of 20,100,000 = 804,000; total = 20,904,000",
+        "Old (>5Cr 37%): slab 1,12,500 + 5,40,00,000*0.30 = 16,312,500; sur 37% = 6,035,625; cess 4% of 22,348,125 = 893,925; total = 23,242,050"
+      ]
+    },
+    {
+      "id": "IN-IT-TIE-AT-ZERO",
+      "kind": "comparison",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "in-fy2025-26-27",
+      "sourceRefs": [
+        "S1",
+        "S2"
+      ],
+      "input": {
+        "grossIncome": "500000",
+        "salaried": true,
+        "ageGroup": "under60",
+        "ded80C": "0",
+        "ded80D": "0",
+        "dedHRA": "0",
+        "ded24b": "0"
+      },
+      "expected": {
+        "newTotalTax": "0",
+        "oldTotalTax": "0",
+        "taxDiff": "0"
+      },
+      "derivation": [
+        "Both New and Old produce ₹0 tax -> exact tie, taxDiff = 0"
+      ]
+    }
+  ],
+  "r230Probes": {
+    "amount": {
+      "basis": "IN-IT-AMOUNT-001: Whole non-negative INR up to ₹10 Cr (100,000,000), commas grouping, full-width digits",
+      "digits": 0,
+      "decimal": ".",
+      "signed": false,
+      "empty": null,
+      "zero": 0,
+      "max": "100000000",
+      "grouped": [
+        "1,500,000",
+        1500000
+      ],
+      "extra": [
+        [
+          "123.45",
+          null
+        ],
+        [
+          "1,23",
+          null
+        ],
+        [
+          "１５０００００",
+          1500000
+        ],
+        [
+          "-1000",
+          null
+        ],
+        [
+          "100000001",
+          null
+        ]
+      ]
+    },
+    "fields": {
+      "grossIncomeField": {
+        "basis": "IN-IT-FIELD-001: Invalid gross income retracts total tax output cleanly and recovers",
+        "field": "grossIncome",
+        "outputId": "newTotalTax",
+        "valid": [
+          "1500000",
+          97500
+        ],
+        "cases": [
+          [
+            "",
+            null
+          ],
+          [
+            "-1",
+            null
+          ],
+          [
+            "1500000.5",
+            null
+          ],
+          [
+            "1,2,3",
+            null
+          ],
+          [
+            "100000001",
+            null
+          ],
+          [
+            "0",
+            0
+          ],
+          [
+            "1,500,000",
+            97500
+          ]
+        ]
+      }
+    },
+    "boundaries": {
+      "new87aBoundary": {
+        "basis": "IN-IT-BOUNDARY-87A: Salaried ₹12,75,000 exact 87A tax-free limit with marginal relief above",
+        "field": "grossIncome",
+        "outputId": "newTotalTax",
+        "before": [
+          "1275000",
+          0
+        ],
+        "at": [
+          "1275001",
+          1
+        ],
+        "after": [
+          "1285000",
+          10400
+        ]
+      },
+      "surcharge50LBoundary": {
+        "basis": "IN-IT-BOUNDARY-SUR50L: New regime ₹50L taxable surcharge marginal relief boundary (salaried)",
+        "field": "grossIncome",
+        "outputId": "newTotalTax",
+        "before": [
+          {
+            "grossIncome": "5075000",
+            "salaried": true
+          },
+          1123200
+        ],
+        "at": [
+          {
+            "grossIncome": "5075001",
+            "salaried": true
+          },
+          1123201
+        ],
+        "after": [
+          {
+            "grossIncome": "5075005",
+            "salaried": true
+          },
+          1123205
+        ]
+      },
+      "old87aBoundary": {
+        "basis": "IN-IT-BOUNDARY-OLD87A: Old regime under60 ₹5L taxable exact 87A rebate cliff",
+        "field": "grossIncome",
+        "outputId": "oldTotalTax",
+        "before": [
+          {
+            "grossIncome": "550000",
+            "salaried": true,
+            "ageGroup": "under60",
+            "ded80C": "0",
+            "ded80D": "0",
+            "dedHRA": "0",
+            "ded24b": "0"
+          },
+          0
+        ],
+        "at": [
+          {
+            "grossIncome": "550001",
+            "salaried": true,
+            "ageGroup": "under60",
+            "ded80C": "0",
+            "ded80D": "0",
+            "dedHRA": "0",
+            "ded24b": "0"
+          },
+          13000
+        ],
+        "after": [
+          {
+            "grossIncome": "550010",
+            "salaried": true,
+            "ageGroup": "under60",
+            "ded80C": "0",
+            "ded80D": "0",
+            "dedHRA": "0",
+            "ded24b": "0"
+          },
+          13002
+        ]
+      }
+    },
+    "comparisons": {
+      "regimeComparison": {
+        "basis": "IN-IT-COMPARE-001: New wins, tie at zero, and Old wins with heavy deductions",
+        "field": "grossIncome",
+        "outputId": "regimeCompare",
+        "quotes": [
+          {
+            "input": {
+              "grossIncome": "1500000",
+              "salaried": true,
+              "ageGroup": "under60",
+              "ded80C": "150000",
+              "ded80D": "0",
+              "dedHRA": "0",
+              "ded24b": "0"
+            },
+            "totals": [
+              97500,
+              210600
+            ]
+          },
+          {
+            "input": {
+              "grossIncome": "550000",
+              "salaried": true,
+              "ageGroup": "under60",
+              "ded80C": "0",
+              "ded80D": "0",
+              "dedHRA": "0",
+              "ded24b": "0"
+            },
+            "totals": [
+              0,
+              0
+            ]
+          },
+          {
+            "input": {
+              "grossIncome": "2000000",
+              "salaried": true,
+              "ageGroup": "under60",
+              "ded80C": "150000",
+              "ded80D": "50000",
+              "dedHRA": "400000",
+              "ded24b": "200000"
+            },
+            "totals": [
+              192400,
+              163800
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

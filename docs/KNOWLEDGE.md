@@ -1,6 +1,6 @@
 # in-tax-regime 專案知識庫
 
-> 最後壓縮日期：2026-12-27
+> 最後壓縮日期：2027-01-01
 > 本檔為 `in-tax-regime` 專案專屬知識（純標準 Markdown、隨專案 Git 保存，換任何 AI 皆可無痛接手；壓縮後建議 ≤ 150 行）。完整規則見 `../webapp-kit/docs/KNOWLEDGE.md`。
 
 ## ⚠️ 待裁決衝突／待確認是否過時
@@ -38,4 +38,7 @@
 
 ## 📥 第四層：近期討論收件區（待壓縮）
 
-（目前無）
+- `2027-01-01`｜`calculator-kit` v1.1.0 單一引擎同位取代（v003）｜`calc.js` 改為 `CalculatorKit.createCalculatorEngine(CalculatorDescriptor)` 薄轉接層（事實來源：`tools/calculator-kit/descriptor.json`），完整承接 phase6（`syncAmountRange`、`copyWithSelection`）與 phase9（`#language` 移入彈窗、手機單行標題列）修改，並補齊 `LAW_META`／`reviewDue`（`2027-04-01`）低調黃條提醒，清除 2 項 `stability-lint --strict` 警告。
+- `2027-01-01`｜修正舊版附加稅邊際救濟 `.50` 捨入溢位 Bug｜舊版 `calc.js` 對 `rawSlabTax` 與 `rawSurcharge` 分別執行 `Math.round()`，在 `₹50,00,005`（課稅所得，`.50` 端點）會得出 `10,80,002 + 4 = 10,80,006`（超出法定上限 `10,80,005`）；新版改為先確定整數盧比 `slabTax`，再以 `cappedTotal - taxAfterRebate` 計算 `surcharge`，在 1,500 組三方對拍中修正 112 筆浮點／捨入誤差且 0 回歸。
+- `2027-01-01`｜共用庫限制筆記｜`calculator-kit` 的 `parseStrictInputNumber` 僅接受 3 位標準分組（`1,500,000`），不接受印度 `2-2-3` 分組（`15,00,000`）；R230 probe 暫用標準分組並已透過 `audit.mjs submit` 提案共用庫強化。
+- `2027-01-01`｜Descriptor 常數踩坑｜撰寫舊制附加稅門檻累計稅額時，應以基準 `50L` 起算之累積差額（`2Cr - 50L = 1.5Cr → 45,00,000`；`5Cr - 50L = 4.5Cr → 1,35,00,000`），而非相鄰門檻差；已由 1,500 組獨立 BigInt 三方對拍當場攔截修正並通過 `0 regressions`。
