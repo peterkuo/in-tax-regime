@@ -100,7 +100,8 @@ const messages = {
     "latest": "Already up to date.",
     "updated": "Update saved. It will apply next time you open the app.",
     "updateFailed": "Update failed. Try again when online.",
-    "summaryTemplate": "India Tax FY 2025–26 ({profile})\nGross: {gross} · Deductions: {ded}\nNew Regime tax: {newTax} (Net {newNet})\nOld Regime tax: {oldTax} (Net {oldNet})\nResult: {verdict}"
+    "summaryTemplate": "India Tax FY 2025–26 ({profile})\nGross: {gross} · Deductions: {ded}\nNew Regime tax: {newTax} (Net {newNet})\nOld Regime tax: {oldTax} (Net {oldNet})\nResult: {verdict}",
+    "shareApp": "Share this app"
   },
   "hi": {
     "name": "हिन्दी",
@@ -199,7 +200,8 @@ const messages = {
     "latest": "पहले से नवीनतम है।",
     "updated": "अपडेट सहेजा गया। अगली बार खोलने पर लागू होगा।",
     "updateFailed": "अपडेट विफल। ऑनलाइन होने पर फिर प्रयास करें।",
-    "summaryTemplate": "भारत आयकर FY 2025–26 ({profile})\nसकल आय: {gross} · कटौतियाँ: {ded}\nनई व्यवस्था कर: {newTax} (शुद्ध {newNet})\nपुरानी व्यवस्था कर: {oldTax} (शुद्ध {oldNet})\nनिष्कर्ष: {verdict}"
+    "summaryTemplate": "भारत आयकर FY 2025–26 ({profile})\nसकल आय: {gross} · कटौतियाँ: {ded}\nनई व्यवस्था कर: {newTax} (शुद्ध {newNet})\nपुरानी व्यवस्था कर: {oldTax} (शुद्ध {oldNet})\nनिष्कर्ष: {verdict}",
+    "shareApp": "यह ऐप शेयर करें"
   }
 };
 
